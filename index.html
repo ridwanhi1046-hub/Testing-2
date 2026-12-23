@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b38a45">
+<title>Pengajuan Cuti | CV Tiga Display</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="company-logo" src="images/logo-tiga-display.webp" alt="Logo Tiga Display">
+    <div><strong>Tiga Display</strong><small>Human Resource Management</small></div>
+  </div>
+  <nav><button class="nav-btn active" data-view="employee">Pengajuan Cuti</button><button class="nav-btn" data-view="hr">Dashboard HR</button></nav>
+  <div class="top-right"><span class="status-dot"></span> Sistem Cuti</div>
+</header>
+<main>
+<section id="employeeView" class="view">
+  <div class="hero">
+    <div><span class="eyebrow">CV TIGA DISPLAY</span><h1>Pengajuan Cuti<br><em>Karyawan</em></h1><p>Ajukan cuti dengan mudah. Lengkapi data, pilih tanggal, dan bubuhkan tanda tangan digital.</p></div>
+    <div class="hero-art"><div class="art-circle">TD</div><span>PEOPLE • PROCESS • PROGRESS</span></div>
+  </div>
+  <div class="notice"><b>Informasi ketentuan cuti</b><span>Maksimal 14 hari kalender • Jeda antarc uti minimal 3 bulan • Kuota mengikuti divisi.</span></div>
+  <div class="content-grid">
+    <form id="leaveForm" class="panel">
+      <div class="panel-heading"><div><span class="eyebrow">FORMULIR ONLINE</span><h2>Data Pengajuan</h2></div><span class="step">01 / 03</span></div>
+      <div class="form-grid">
+        <label>Nama lengkap<input name="name" required placeholder="Masukkan nama lengkap"></label>
+        <label>NIK / ID karyawan<input name="nik" required placeholder="Masukkan NIK atau ID"></label>
+        <label>Divisi<select name="division" required><option value="">Pilih divisi</option><option>Belimbing</option><option>Anggrek</option><option>Pengkolan</option><option>Bintaro</option></select></label>
+        <label>Jabatan<input name="position" required placeholder="Masukkan jabatan"></label>
+        <label>Nomor WhatsApp<input name="phone" required placeholder="Contoh: 62812xxxxxxx"></label>
+        <label>Tanggal mulai cuti<input name="start" type="date" required></label>
+        <label>Tanggal selesai cuti<input name="end" type="date" required></label>
+        <label>Total durasi cuti<div class="duration" id="duration">— hari kalender</div></label>
+        <label class="full">Alasan cuti<textarea name="reason" rows="3" placeholder="Tuliskan alasan pengajuan cuti (opsional)"></textarea></label>
+      </div>
+      <div class="rule-check" id="ruleCheck"><span class="check-icon">✓</span><div><b>Pemeriksaan ketentuan otomatis</b><p>Pilih divisi dan tanggal untuk memeriksa kelayakan pengajuan.</p></div></div>
+      <div class="signature-block">
+        <div class="sig-title"><div><span class="eyebrow">TANDA TANGAN DIGITAL</span><h3>Tanda tangan pengaju</h3></div><button type="button" class="text-btn" id="clearEmployee">Hapus tanda tangan</button></div>
+        <canvas id="employeeSign" class="signature"></canvas><small>Gambar tanda tangan menggunakan mouse atau layar sentuh.</small>
+      </div>
+      <button class="primary-btn" type="submit">Kirim Pengajuan <span>→</span></button>
+      <p class="privacy">Data pengajuan pada versi demo ini tersimpan di browser perangkat ini.</p>
+    </form>
+    <aside class="side-column">
+      <div class="panel quota-panel"><span class="eyebrow">KUOTA PENGAJUAN AKTIF</span><h2>Kuota Divisi</h2><div id="quotaList"></div><small>Kuota dihitung dari pengajuan yang masih aktif dan belum ditolak atau selesai.</small></div>
+      <div class="panel director"><div class="director-icon">✦</div><span class="eyebrow">PERSETUJUAN AKHIR</span><h3>Direktur Utama</h3><p>Sarwoto</p><small>Tanda tangan pengaju wajib dilengkapi. HR memproses persetujuan setelah pemeriksaan.</small></div>
+      <div class="panel help"><b>Butuh bantuan?</b><p>Hubungi HR CV Tiga Display untuk pertanyaan mengenai ketentuan cuti.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section id="hrView" class="view hidden">
+  <div class="hr-heading"><div><span class="eyebrow">CV TIGA DISPLAY • HUMAN RESOURCES</span><h1>Dashboard <em>HR</em></h1><p>Monitor pengajuan, kelola status, dan unduh rekap cuti karyawan.</p></div><button class="outline-btn" id="exportCsv">↓ Ekspor CSV</button></div>
+  <div class="stats">
+    <div class="stat-card"><span>Total pengajuan</span><strong id="statTotal">0</strong><small>Semua pengajuan tersimpan</small></div>
+    <div class="stat-card"><span>Menunggu proses</span><strong id="statPending">0</strong><small>Perlu ditinjau HR</small></div>
+    <div class="stat-card"><span>Disetujui</span><strong id="statApproved">0</strong><small>Pengajuan disetujui</small></div>
+    <div class="stat-card"><span>Ditolak</span><strong id="statRejected">0</strong><small>Pengajuan ditolak</small></div>
+  </div>
+  <div class="panel table-panel">
+    <div class="table-head"><div><span class="eyebrow">MANAJEMEN PENGAJUAN</span><h2>Data Pengajuan Cuti</h2></div><div class="filters"><input id="searchInput" placeholder="Cari nama / NIK"><select id="statusFilter"><option value="">Semua status</option><option>Menunggu HR</option><option>Disetujui</option><option>Ditolak</option></select></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Karyawan</th><th>Divisi</th><th>Periode</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="requestsBody"></tbody></table></div>
+    <div class="empty hidden" id="emptyState">Belum ada pengajuan cuti yang tercatat.</div>
+  </div>
+  <div class="hr-footer"><span>CV Tiga Display • Administrasi SDM</span><button class="danger-text" id="clearDemo">Reset data demo</button></div>
+</section>
+</main>
+<div class="modal hidden" id="detailModal"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><div id="detailContent"></div></div></div>
+<div class="toast hidden" id="toast"></div>
+<footer>© <span id="year"></span> CV Tiga Display <span>•</span> Sistem Pengajuan Cuti</footer>
+<script src="app.js"></script>
+</body></html>
